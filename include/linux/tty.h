@@ -15,6 +15,7 @@
 #include <linux/rwsem.h>
 #include <linux/llist.h>
 #include <linux/android_kabi.h>
+#include <linux/user_namespace.h>
 
 
 /*
@@ -326,6 +327,8 @@ struct tty_struct {
 	/* If the tty has a pending do_SAK, queue it here - akpm */
 	struct work_struct SAK_work;
 	struct tty_port *port;
+
+	struct user_namespace *owner_user_ns;
 
 	ANDROID_KABI_RESERVE(1);
 	ANDROID_KABI_RESERVE(2);
